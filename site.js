@@ -7,17 +7,17 @@
   alts.forEach(e => { LANG.be[e.dataset.a] ??= e.alt; });
   const ok = l => Object.hasOwn(LANG, l);
   const keep = s => s.replace(/(\d)[ ](?=[а-яіўёa-zśżźćł])/g, '$1\u00a0').replace(/(^|[\s(])([А-Яа-яІіЎў]|[aiouwzAIOUWZ])[ ]/g, '$1$2\u00a0');
-  const store = (l) => { try { if (l) localStorage.setItem('fabian-lang', l); else return localStorage.getItem('fabian-lang'); } catch {} };
 
   function speak(l) {
     lang = l; document.documentElement.lang = l;
     all.forEach(e => { e.innerHTML = keep(LANG[l][e.dataset.i]); }); alts.forEach(e => { e.alt = LANG[l][e.dataset.a]; });
     $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
   }
-  /* The address is #page, #language or #language/page. */
+  /* The address is #page. The site always opens in Belarusian; an old #language/page address still finds its page. */
   function route(first) {
-    let [a, b] = decodeURIComponent(location.hash.slice(1)).split('/'); const contents = a === 'contents';
-    if (ok(a)) { if (a !== lang) speak(a); store(a); a = b; }
+    let [a, b] = decodeURIComponent(location.hash.slice(1)).split('/');
+    if (ok(a)) { a = b; history.replaceState(null, '', a ? '#' + a : location.pathname + location.search); }
+    const contents = a === 'contents';
     page = document.getElementById('p-' + a) ? a : 'home';
     pages.forEach(p => p.classList.toggle('on', p.id === 'p-' + page));
     document.body.classList.toggle('home', page === 'home');
@@ -25,8 +25,9 @@
     document.title = (page === 'home' ? '' : LANG[lang]['n_' + page] + '. ') + LANG[lang].title;
     if (contents) $('#contents').scrollIntoView(); else if (first !== true) { scrollTo(0, 0); $('#p-' + page + ' h1').focus({ preventScroll: true }); }
   }
-  $$('[data-lang]').forEach(b => { b.onclick = () => { store(b.dataset.lang); speak(b.dataset.lang); history.replaceState(null, '', '#' + lang + (page === 'home' ? '' : '/' + page)); route(true); }; });
-  const saved = store(); speak(ok(saved) ? saved : 'be'); route(true); addEventListener('hashchange', route);
+  $$('[data-lang]').forEach(b => { b.onclick = () => { speak(b.dataset.lang); route(true); }; });
+  try { localStorage.removeItem('fabian-lang'); } catch {}
+  speak('be'); route(true); addEventListener('hashchange', route);
 
   /* years and engravings: one at a time */
   $$('.years,.pick').forEach(g => $$('button', g).forEach((b, i) => { b.onclick = () => {
