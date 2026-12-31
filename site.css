@@ -35,7 +35,7 @@ header a{text-decoration:none;padding-block:9px}header a:hover{text-decoration:u
 /* cover */
 .cover{display:grid;grid-template-columns:minmax(0,min(510px,calc((100vh - 170px)*.694))) minmax(0,1fr) 220px;gap:clamp(24px,3.6vw,56px);align-items:start}
 .cover figure{max-width:520px}
-.ti h1{font:500 clamp(29px,2.5vw,40px)/1.17 Jost,"Century Gothic",sans-serif;text-transform:uppercase;text-wrap:balance}
+.ti h1{font:500 clamp(29px,2.5vw,40px)/1.17 Jost,"Century Gothic",sans-serif;text-transform:uppercase;text-wrap:balance}.ti:lang(ru){container-type:inline-size}.ti h1:lang(ru){font-size:clamp(20px,9.7cqi,34px)}
 .sub{font:italic 400 clamp(21px,1.9vw,26px)/1.25 Garamond,serif;margin-top:.5em}.ti .text{margin-top:clamp(20px,4vh,46px)}
 .toc h2{font:400 21px/1.2 Garamond,serif;letter-spacing:.3em;padding-bottom:9px;border-bottom:9px solid #a3825b}
 .toc ol{list-style:none;border-top:1px solid #1b1a19}.toc li{border-bottom:1px solid #c9c3ba}.toc a{display:block;padding:10px 0;text-decoration:none;font-size:22px;line-height:1.2}.toc a:hover{text-decoration:underline}
